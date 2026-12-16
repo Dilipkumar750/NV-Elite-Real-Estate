@@ -1,0 +1,6 @@
+{
+  "name": "NV Elite Builder's & Properties",
+  "description": "NV Elite Builder's & Properties — Residential, villa, plotted, and commercial real estate advisory, property listings, valuations, and gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

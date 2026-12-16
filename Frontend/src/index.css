@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-logo: "Cinzel", "Cinzel Decorative", Georgia, serif;
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-brand: "Cinzel", Georgia, serif;
+  --font-tagline: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Roboto Condensed", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --leading-relaxed: 1.6;
+  --color-navy-950: #06152B;
+  --color-navy-900: #0B2347;
+  --color-navy-800: #133362;
+  --color-gold-600: #A8761E;
+  --color-gold-500: #C8922B;
+  --color-gold-400: #DEB152;
+  --color-gold-100: #FBF4E4;
+}
+
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  p,
+  blockquote,
+  li {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  html {
+    font-size: 108%;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .font-logo {
+    font-family: var(--font-logo);
+  }
+
+  .font-brand {
+    font-family: var(--font-brand);
+  }
+
+  .font-tagline {
+    font-family: var(--font-tagline);
+    font-style: italic;
+  }
+
+  h1,
+  h2 {
+    font-weight: 700;
+  }
+
+  label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+}
+
+@layer utilities {
+  .text-xs,
+  .text-\[11px\],
+  .text-\[10px\] {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .small-orange-label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #EA580C;
+  }
+
+  .small-orange-label-light {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #FB923C;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Animate.css compatible animation classes */
+.animate__animated {
+  animation-duration: 0.75s;
+  animation-fill-mode: both;
+}
+
+@keyframes animate__flipInX {
+  from {
+    transform: perspective(900px) rotate3d(1, 0, 0, 72deg);
+    animation-timing-function: ease-in;
+    opacity: 0;
+  }
+  45% {
+    transform: perspective(900px) rotate3d(1, 0, 0, -14deg);
+    animation-timing-function: ease-in;
+  }
+  70% {
+    transform: perspective(900px) rotate3d(1, 0, 0, 6deg);
+    opacity: 1;
+  }
+  to {
+    transform: perspective(900px);
+    opacity: 1;
+  }
+}
+
+.animate__flipInX {
+  backface-visibility: visible !important;
+  animation-name: animate__flipInX;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes animate__zoomOutLeft {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.45, 0.45, 0.45) translate3d(-120px, 0, 0);
+  }
+  45% {
+    opacity: 0.92;
+    transform: scale3d(0.84, 0.84, 0.84) translate3d(-36px, 0, 0);
+  }
+  78% {
+    opacity: 1;
+    transform: scale3d(1.02, 1.02, 1.02) translate3d(5px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+.animate__zoomOutLeft {
+  transform-origin: left center;
+  animation-name: animate__zoomOutLeft;
+  animation-duration: 0.85s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Interactive Logo Shimmer & Float */
+@keyframes logoGoldShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.logo-shimmer-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-shimmer-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(222, 177, 82, 0.38),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.logo-shimmer-track:hover::after,
+.logo-shimmer-active::after {
+  animation: logoGoldShimmer 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideRightToLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.testimonial-track {
+  display: flex;
+  width: max-content;
+  animation: slideRightToLeft 95s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee:hover .testimonial-track,
+.testimonial-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate__animated,
+  .animate__flipInX,
+  .animate__zoomOutLeft {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .testimonial-track {
+    animation: none !important;
+  }
+}
